@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Submitted Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .details {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="details">
+    <h2>Submitted Details</h2>
+    <p><strong>First Name:</strong> <span id="fname"></span></p>
+    <p><strong>Last Name:</strong> <span id="lname"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("userData"));
+    if (data) {
+      document.getElementById("fname").textContent = data.firstName;
+      document.getElementById("lname").textContent = data.lastName;
+      document.getElementById("email").textContent = data.email;
+    } else {
+      document.body.innerHTML = "<h2>No Data Found</h2>";
+    }
+  </script>
+</body>
+</html>
